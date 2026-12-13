@@ -1,7 +1,7 @@
 {
   "panel": {
     "bottom": 1048,
-    "enabled": true,
+    "enabled": false,
     "height": 600,
     "left": 0,
     "width": 800

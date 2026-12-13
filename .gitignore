@@ -44,6 +44,9 @@ desktop.ini
 # temporary files
 tmp
 
+# --- EFB build output ----------------------------------------------------------
+EFB/build/
+
 # --- AviTab (bundled in A320-251N/plugins/Avitab): files it writes while running --
 A320-251N/plugins/Avitab/config.json
 A320-251N/plugins/Avitab/*.log

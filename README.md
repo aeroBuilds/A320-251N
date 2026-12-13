@@ -15,15 +15,7 @@ To install, download `A320-<version>.zip` from the project's **Releases** page, 
 
 **Put `A320-251N` directly in `Aircraft`** (`X-Plane 12/Aircraft/A320-251N`), not in a subfolder such as `Aircraft/Laminar Research`. The Airbus aural alerts are played from the default A330's sound bank, which the aircraft finds by a path relative to its own folder; one level deeper, X-Plane shows "Couldn't load the sound bank! ../../Laminar Research/Airbus A330-300/fmod/Master Bank.bank" and the aural alerts stay silent. The default A330 (`Aircraft/Laminar Research/Airbus A330-300`) must be installed.
 
-**macOS:** the bundled AviTab plugin is not notarized by Apple, so macOS may block it ("Avitab.xpl" Not Opened, "Apple could not verify..."). Click **Done** (not Move to Trash), quit X-Plane and run once in Terminal, with your own X-Plane path:
-
-```sh
-xattr -dr com.apple.quarantine "/path/to/X-Plane 12/Aircraft/A320-251N"
-```
-
-This removes the download quarantine flag from the aircraft folder; the next time X-Plane starts, AviTab loads. (The XLua plugin is signed by Laminar Research and is not affected.)
-
-**Cockpit tablets:** they run AviTab, which comes with the aircraft (`A320-251N`), so nothing else has to be installed. If you already have AviTab installed in `X-Plane 12/Resources/plugins`, X-Plane keeps using yours and skips the bundled copy (Log.txt notes that AviTab is already loaded); the tablets work either way.
+**AviTab:** AviTab's files are included, but the macOS plugin is disabled in this checkout (`Avitab.xpl.disabled`), and its panel pop-up is turned off. The dedicated cockpit EFB uses a separate React/C++ plugin; its source and build steps are documented in [`EFB/README.md`](EFB/README.md). To use AviTab on macOS, re-enable its plugin and panel configuration; macOS may also require clearing the download quarantine flag.
 
 **First flight from cold & dark:** the IRS only finish aligning once FROM/TO is entered on the MCDU INIT page (ALIGN flashes otherwise), and the nose wheel steers on yellow hydraulics, so start engine 2 first.
 
