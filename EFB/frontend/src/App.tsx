@@ -17,14 +17,16 @@ import {
     Calculator,
     TruckIcon,
     ArcBrowserIcon,
+    FolderClosedFreeIcons,
 } from '@hugeicons/core-free-icons'
 
 import SystemSettingsPage from './pages/SystemSettings'
 import GroundHandlingPage from './pages/GroundHandling'
 import PerformanceCalculatorPage from './pages/PerformanceCalculator'
 import BrowserPage from './pages/Browser'
+import FileExplorerPage from './pages/FileExplorer'
 
-type Page = 'home' | 'groundHandling' | 'performanceCalculator' | 'settings' | 'browser'
+type Page = 'home' | 'groundHandling' | 'performanceCalculator' | 'settings' | 'browser' | 'fileExplorer'
 type Language = 'en' | 'es' | 'fr' | 'de'
 
 const HOME_LABELS: Record<Language, string> = {
@@ -108,8 +110,19 @@ function App() {
         }
 
         updateClock()
-        const timer = setInterval(updateClock, 1000)
-        return (): void => clearInterval(timer)
+        // The display only shows hours and minutes; avoid rerendering the whole
+        // EFB every second for a value that cannot change that often.
+        const now = new Date()
+        const delayToNextMinute = (60 - now.getSeconds()) * 1000 - now.getMilliseconds()
+        let minuteTimer: number | undefined
+        const firstTick = window.setTimeout(() => {
+            updateClock()
+            minuteTimer = window.setInterval(updateClock, 60_000)
+        }, delayToNextMinute)
+        return (): void => {
+            window.clearTimeout(firstTick)
+            if (minuteTimer !== undefined) window.clearInterval(minuteTimer)
+        }
     }, [])
 
     useEffect(() => {
@@ -121,8 +134,8 @@ function App() {
             })
         }
 
-        const batteryTimer = setInterval(drainBattery, 60000)
-        return (): void => clearInterval(batteryTimer)
+        const batteryTimer = window.setInterval(drainBattery, 60_000)
+        return (): void => window.clearInterval(batteryTimer)
     }, [])
 
     useEffect(() => {
@@ -162,6 +175,10 @@ function App() {
 
     const onGoBrowser = (): void => {
         setCurrentPage('browser')
+    }
+
+    const onGoFileExplorer = (): void => {
+        setCurrentPage('fileExplorer')
     }
 
     const onToggleSettings = (): void => {
@@ -226,6 +243,8 @@ function App() {
                         <PerformanceCalculatorPage language={language} />
                     ): currentPage === 'browser' ? (
                         <BrowserPage language={language} />
+                    ): currentPage === 'fileExplorer' ? (
+                        <FileExplorerPage language={language} />
                     ) : (
                         <div className="home-grid">
                             <div className="EFB-box">{HOME_LABELS[language]}</div>
@@ -236,25 +255,28 @@ function App() {
 
             <div className="bottom-strip">
                 <button className="strip-btn" onClick={onBack} aria-label="Back">
-                    <HugeiconsIcon icon={ArrowLeft01Icon} size={22} color="currentColor" strokeWidth={1.75} />
+                    <HugeiconsIcon icon={ArrowLeft01Icon} size={22} color="#eab308" strokeWidth={1.75} />
                 </button>
                 <button className="strip-btn" onClick={onHome} aria-label="Home">
-                    <HugeiconsIcon icon={CircleIcon} size={22} color="currentColor" strokeWidth={1.75} />
+                    <HugeiconsIcon icon={CircleIcon} size={22} color="#22c55e" strokeWidth={1.75} />
                 </button>
                 <button className="strip-btn" onClick={onClose} aria-label="Close">
-                    <HugeiconsIcon icon={CancelCircleIcon} size={22} color="currentColor" strokeWidth={1.75} />
+                    <HugeiconsIcon icon={CancelCircleIcon} size={22} color="#ef4444" strokeWidth={1.75} />
                 </button>
                 <button className="strip-btn" onClick={onGoGroundHandling} aria-label="Ground Handling">
-                    <HugeiconsIcon icon={TruckIcon} size={22} color="currentColor" strokeWidth={1.75} />
+                    <HugeiconsIcon icon={TruckIcon} size={22} color="#64748b" strokeWidth={1.75} />
                 </button>
                 <button className="strip-btn" onClick={onGoPerformanceCalculator} aria-label="Performance Calculator">
-                    <HugeiconsIcon icon={Calculator} size={22} color="currentColor" strokeWidth={1.75} />
+                    <HugeiconsIcon icon={Calculator} size={22} color="#3b82f6" strokeWidth={1.75} />
                 </button>
                 <button className="strip-btn" onClick={onGoBrowser} aria-label="Browser">
-                    <HugeiconsIcon icon={ArcBrowserIcon} size={22} color="currentColor" strokeWidth={1.75} />
+                    <HugeiconsIcon icon={ArcBrowserIcon} size={22} color="#a855f7" strokeWidth={1.75} />
+                </button>
+                <button className="strip-btn" onClick={onGoFileExplorer} aria-label="File Explorer">
+                    <HugeiconsIcon icon={FolderClosedFreeIcons} size={22} color="#3b82f6" strokeWidth={1.75} />
                 </button>
                 <button className="strip-btn" onClick={onToggleSettings} aria-label="Settings">
-                    <HugeiconsIcon icon={Settings01Icon} size={22} color="currentColor" strokeWidth={1.75} />
+                    <HugeiconsIcon icon={Settings01Icon} size={22} color="#64748b" strokeWidth={1.75} />
                 </button>
             </div>
         </div>

@@ -23,7 +23,7 @@ const TRANSLATIONS: Record<Language, { title: string; wifi: string; bluetooth: s
         volume: 'Volume',
         language: 'Language',
         about: 'About',
-        version: 'Zombie EFB v1.0',
+        version: 'Zombie EFB v2.0',
     },
     es: {
         title: 'Configuración del Sistema',
@@ -35,7 +35,7 @@ const TRANSLATIONS: Record<Language, { title: string; wifi: string; bluetooth: s
         volume: 'Volumen',
         language: 'Idioma',
         about: 'Acerca de',
-        version: 'Zombie EFB v1.0',
+        version: 'Zombie EFB v2.0',
     },
     fr: {
         title: 'Paramètres Système',
@@ -47,7 +47,7 @@ const TRANSLATIONS: Record<Language, { title: string; wifi: string; bluetooth: s
         volume: 'Volume',
         language: 'Langue',
         about: 'À propos',
-        version: 'Zombie EFB v1.0',
+        version: 'Zombie EFB v2.0',
     },
     de: {
         title: 'Systemeinstellungen',
@@ -59,7 +59,7 @@ const TRANSLATIONS: Record<Language, { title: string; wifi: string; bluetooth: s
         volume: 'Lautstärke',
         language: 'Sprache',
         about: 'Über',
-        version: 'Zombie EFB v1.0',
+        version: 'Zombie EFB v2.0',
     },
 }
 
@@ -78,9 +78,9 @@ export function ToggleSwitch({ checked, onChange, label }: ToggleSwitchProps) {
                 role="switch"
                 aria-checked={checked}
                 onClick={() => onChange(!checked)}
-                className={`toggle-track ${checked ? 'is-checked' : ''}`}
+                className={`toggle-track settings-toggle-track ${checked ? 'is-checked' : ''}`}
             >
-                <span className="toggle-thumb" />
+                <span className="toggle-thumb settings-toggle-thumb" />
             </button>
         </label>
     )

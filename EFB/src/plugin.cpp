@@ -182,13 +182,31 @@ float EFBPlugin::FlightLoopCallback(float /*inElapsedSinceLastCall*/,
     return 1.0f;
 }
 
+float EFBPlugin::BrightnessCallback(float rheoValue,
+                                    float ambientBrightness,
+                                    float busVoltsRatio,
+                                    void* /*inRefcon*/) {
+    // X-Plane supplies the photo-cell/ambient-light estimate here. Keep the
+    // aircraft's brightness rheostat and electrical bus in the final result.
+    if (!std::isfinite(busVoltsRatio)) return 0.0f;
+    const float rheostat = std::clamp(std::isfinite(rheoValue) ? rheoValue : 1.0f, 0.0f, 1.0f);
+    const float ambient = std::clamp(std::isfinite(ambientBrightness) ? ambientBrightness : 0.5f,
+                                     0.10f, 1.0f);
+    // X-Plane reports -1 while a device is not bound to an aircraft; treat
+    // that as an unbound popup rather than turning its screen off.
+    const float bus = busVoltsRatio < 0.0f ? 1.0f : std::clamp(busVoltsRatio, 0.0f, 1.0f);
+    return std::clamp(ambient * rheostat * bus, 0.0f, 1.0f);
+}
+
 void EFBPlugin::CreateAvionicsDevice() {
     XPLMCreateAvionics_t params = {};
     params.structSize = sizeof(XPLMCreateAvionics_t);
-    params.screenWidth = 800;
-    params.screenHeight = 600;
-    params.bezelWidth = 800;
-    params.bezelHeight = 600;
+    // 800x600 was visibly undersampling the cockpit device. 1200x900 improves
+    // text and edge clarity without the large raster cost of a 2x/retina target.
+    params.screenWidth = 1200;
+    params.screenHeight = 900;
+    params.bezelWidth = 1200;
+    params.bezelHeight = 900;
     params.screenOffsetX = 0;
     params.screenOffsetY = 0;
     params.drawOnDemand = 0;
@@ -203,7 +221,7 @@ void EFBPlugin::CreateAvionicsDevice() {
     params.screenScrollCallback = ScreenScrollCallback;
     params.screenCursorCallback = nullptr;
     params.keyboardCallback = nullptr;
-    params.brightnessCallback = nullptr;
+    params.brightnessCallback = BrightnessCallback;
     params.deviceID = "EFB";
     params.deviceName = "EFB";
     params.refcon = this;

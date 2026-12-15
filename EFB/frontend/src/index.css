@@ -118,14 +118,6 @@ body {
     gap: 16px;
 }
 
-.box {
-    display: flex;
-    gap: 16px;
-    width: 100%;
-    flex: 1;
-    min-height: 0;
-}
-
 .home-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -170,8 +162,6 @@ body {
         rgba(219, 234, 254, 0.85),
         rgba(191, 219, 254, 0.6)
     );
-    backdrop-filter: blur(18px) saturate(180%);
-    -webkit-backdrop-filter: blur(18px) saturate(180%);
     border: 1px solid rgba(147, 197, 253, 0.75);
     box-shadow:
         0 8px 28px rgba(37, 99, 235, 0.14),
@@ -226,50 +216,12 @@ body {
     animation: EFBFadeIn 0.45s ease-out both;
 }
 
-/* System Settings panel — light theme */
-.EFB-settings-panel {
-    display: flex;
-    flex-direction: column;
-    gap: var(--EFB-gap);
-    padding: 24px;
-    width: 100%;
-    height: 100%;
-    overflow-y: auto;
-}
-
-.EFB-settings-title {
-    font-size: 1.75rem;
-    font-weight: 800;
-    letter-spacing: 0.02em;
-    text-align: center;
-    color: var(--EFB-fg);
-    margin: 0 0 28px 0;
-}
-
 /* Settings list — equal spacing between every control */
 .EFB-settings-list {
     display: flex;
     flex-direction: column;
     gap: var(--EFB-gap);
     width: 100%;
-}
-
-.EFB-settings-group {
-    display: flex;
-    flex-direction: column;
-    gap: var(--EFB-gap);
-    width: 100%;
-}
-
-.EFB-settings-section {
-    font-size: 0.85rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    text-align: center;
-    opacity: 0.65;
-    margin: 6px 0 4px 0;
-    color: var(--EFB-fg-dim);
 }
 
 .toggle-wrapper {
@@ -301,6 +253,12 @@ body {
     cursor: pointer;
     transition: background-color 0.25s ease;
     flex-shrink: 0;
+}
+
+.settings-toggle-track,
+.settings-toggle-thumb {
+    transition: none !important;
+    animation: none !important;
 }
 
 .toggle-track.is-checked {
@@ -423,4 +381,46 @@ input[type=range]::-moz-range-thumb {
 .settings-row-chevron {
     opacity: 0.5;
     flex-shrink: 0;
+}
+
+/* Browser search input */
+.browser-input {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 1rem;
+    border: 1px solid var(--EFB-row-border);
+    border-radius: 10px;
+    background: var(--EFB-bg);
+    color: var(--EFB-fg);
+    outline: none;
+}
+
+.browser-input:focus {
+    border-color: var(--EFB-active);
+}
+
+.browser-search-btn {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 20px;
+    background: var(--EFB-active);
+    color: #ffffff;
+    cursor: pointer;
+    outline: none;
+}
+
+.browser-search-btn:hover:not(:disabled) {
+    background: #1a337a;
+}
+
+.browser-search-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.browser-search-btn.is-loading {
+    pointer-events: none;
 }

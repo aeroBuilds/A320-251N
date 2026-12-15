@@ -36,20 +36,12 @@ body.dark .EFB-content {
     background: #001022 !important;
 }
 
-body.dark .box {
-    background: transparent !important;
-}
-
 body.dark .home-grid {
     background: transparent !important;
 }
 
 body.dark .strip-btn:hover {
     background: rgba(59, 130, 246, 0.15) !important;
-}
-
-body.dark .EFB-row-hover-bg {
-    background: rgba(30, 58, 138, 0.1) !important;
 }
 
 body.dark input[type=range]::-webkit-slider-thumb,

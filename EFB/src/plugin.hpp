@@ -25,6 +25,10 @@ private:
                                     float inElapsedTimeSinceLastFlightLoop,
                                     int inCounter,
                                     void* inRefcon);
+    static float BrightnessCallback(float inRheoValue,
+                                    float inAmbientBrightness,
+                                    float inBusVoltsRatio,
+                                    void* inRefcon);
 
     void CreateAvionicsDevice();
 
